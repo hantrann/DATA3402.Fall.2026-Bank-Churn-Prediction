@@ -1,0 +1,6 @@
+model=LogisticRegression
+C=1
+val_auc=0.8157
+test_split_auc=0.8134
+seed_mean=0.8153
+seed_std=0.0010
