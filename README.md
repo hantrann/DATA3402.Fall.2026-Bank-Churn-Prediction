@@ -103,13 +103,13 @@ Logistic regression on my held-out test split: **AUC = 0.813**. The final submis
 
 1. Install the packages (see Software Setup).
 2. Download the data into `data/` (see Data below).
-3. Run the notebooks in order, top to bottom: `01_data_exploration_and_cleaning.ipynb`, then `02_models.ipynb`, then `03_submission.ipynb`. Notebook 01 writes the cleaned files that 02 and 03 read. From the command line:
+3. Run the notebooks in order, top to bottom: `1_data_exploration_and_cleaning.ipynb`, then `2_model.ipynb`, then `3_submission.ipynb`. Notebook 1 writes the cleaned files that 2 and 3 read. From the command line:
    ```
-   jupyter nbconvert --to notebook --execute --inplace 01_data_exploration_and_cleaning.ipynb
-   jupyter nbconvert --to notebook --execute --inplace 02_models.ipynb
-   jupyter nbconvert --to notebook --execute --inplace 03_submission.ipynb
+   jupyter nbconvert --to notebook --execute --inplace 1_data_exploration_and_cleaning.ipynb
+   jupyter nbconvert --to notebook --execute --inplace 2_model.ipynb
+   jupyter nbconvert --to notebook --execute --inplace 3_submission.ipynb
    ```
-4. Upload `submission.csv` on the competition page ("Late Submission").
+4. Upload `submission.csv` on the competition page.
 
 Any laptop is enough. Everything runs in under a minute.
 
@@ -119,11 +119,11 @@ Any laptop is enough. Everything runs in under a minute.
 .
 ├── README.md
 ├── requirements.txt
-├── 01_data_exploration_and_cleaning.ipynb   # first look, feature table, outliers, class balance, all plots,
+├── 1_data_exploration_and_cleaning.ipynb   # first look, feature table, outliers, class balance, all plots,
 │                                            #   cleaning + one-hot, rescaling check; writes data/train_clean.csv and data/test_clean.csv
-├── 02_models.ipynb                          # train/val/test split, scaling, baseline, logistic regression (C scan,
+├── 2_model.ipynb                          # train/val/test split, scaling, baseline, logistic regression (C scan,
 │                                            #   learning curve, class weights, coefficients), seed check, ROC curves, test-split result
-├── 03_submission.ipynb                      # refit logistic regression on all of train, predict Kaggle test, write submission.csv
+├── 3_submission.ipynb                      # refit logistic regression on all of train, predict Kaggle test, write submission.csv
 ├── submission.csv                           # predictions for Kaggle's test.csv
 ├── figures/                                 # plots saved by the notebooks (used in this README)
 ├── results/
@@ -144,22 +144,22 @@ pip install -r requirements.txt
 
 ### Data
 
-Download the three files from https://www.kaggle.com/competitions/playground-series-s4e1/data (you need a Kaggle account and have to accept the competition rules), and put them in `data/`. With the Kaggle API:
+Download the three files from https://www.kaggle.com/competitions/playground-series-s4e1/data, and put them in `data/`. With the Kaggle API:
 
 ```
 kaggle competitions download -c playground-series-s4e1 -p data
 unzip data/playground-series-s4e1.zip -d data
 ```
 
-Then run notebook 01, which does all the preprocessing and saves the cleaned data.
+Then run notebook 1, which does all the preprocessing and saves the cleaned data.
 
 ### Training
 
-Run `02_models.ipynb`. It trains the models and writes `results/best_params.txt`. Then `03_submission.ipynb` refits the final model on all the data.
+Run `2_model.ipynb`. It trains the models and writes `results/best_params.txt`. Then `3_submission.ipynb` refits the final model on all the data.
 
 #### Performance Evaluation
 
-`02_models.ipynb` prints the results table, draws the ROC curves, and evaluates the final model once on the held-out test split.
+`2_model.ipynb` prints the results table, draws the ROC curves, and evaluates the final model once on the held-out test split.
 
 ## Citations
 
