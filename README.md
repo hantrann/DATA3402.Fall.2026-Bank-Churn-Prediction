@@ -1,4 +1,4 @@
-https://github.com/UTA-DataScience/ProjectTempate/blob/main/UTA-DataScience-Logo.png?raw=true
+
 # Bank Churn Prediction with Logistic Regression
 
 This repository holds an attempt to predict which bank customers close their accounts, using logistic regression on the tabular data from the Kaggle challenge [Binary Classification with a Bank Churn Dataset (Playground Series S4E1)](https://www.kaggle.com/competitions/playground-series-s4e1).
